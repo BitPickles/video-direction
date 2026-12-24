@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>克制与运动 · Video Director</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 32% -20%,#222b34,transparent 62%),#0c0f12;min-height:100vh;color:#f4f2ed;font:clamp(14px,min(1.17vw,2.1vh),21px)/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--accent:#ff926c;--line:#ffffff24;--gray:#a8b1bc;--num:"SFMono-Regular",Consolas,monospace}
+body,button,input{color-scheme:dark}button,input{cursor:pointer}button{padding:0;border:none;background:none;color:inherit;font:inherit;transition:color .18s,background .18s}button:hover{color:#fff}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}main{width:min(90vw,155vh,1760px);margin:0 auto;padding:3vh 0 2vh}
+header,nav,.ctrl,.status,.opts,.brand,.alt,.sample header{display:flex;align-items:center}header,.status,.alt{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:1.3em}.brand{font-weight:650;gap:.75em;letter-spacing:.02em}.brand svg{width:2em;height:1.7em}nav{gap:2em;color:var(--gray)}nav [aria-pressed=true],.opts [aria-pressed=true]{color:var(--accent)}
+h1{font:700 clamp(29px,min(3.3vw,6vh),62px)/1.4 "Noto Serif SC","Songti SC",SimSun,serif;margin:.55em 0 .17em}p{margin:0 0 1.4em;color:#bcc4cc}section{padding:.2vh 0 0}
+.track{height:clamp(80px,14.4vh,164px);border-top:1px solid var(--line);display:grid;grid-template-columns:19% 1fr 9%;align-items:center;gap:1.4%}.track small{font-size:.91em;display:block;color:var(--gray);margin-top:.25em}.track strong{font-size:1.13em;font-weight:500}.track:last-child{box-shadow:inset 0 -1px var(--line)}
+.stage{height:100%;min-width:0}canvas{display:block;width:100%;height:100%}
+output{font:1.24em var(--num);text-align:right;font-variant-numeric:tabular-nums}.track:nth-child(3) strong,.status b{color:var(--accent)}.status{color:#bec6cd;margin:1.2em 0 .5em}.status b{font-weight:500}.status time{font:1em var(--num)}
+.ctrl{gap:1.4em;margin:.3em 0 1em}.pill{background:var(--accent);color:#181818;font-weight:650;border-radius:5px;padding:.55em 1.1em;min-width:5.6em;white-space:nowrap}.pill:hover{background:#ffad92;color:#101010}.opts{gap:1.15em;color:#c2c9d0;white-space:nowrap}
+input{margin:0;flex:1;min-width:55px;accent-color:var(--accent)}.foot{font-size:.93em;color:var(--gray);display:flex;gap:.7em 1.7em;flex-wrap:wrap}
+.foot label{display:flex;align-items:center;gap:.4em}select{font:inherit;background:#151a21;color:#e7e3dc;border:1px solid var(--line);border-radius:5px;padding:.2em .6em}
+.sample{position:relative;border:1px solid #ffffff24;border-radius:7px;padding:2em 4%;background:radial-gradient(ellipse at 86% 30%,#263340bd,transparent 62%),#10161c}
+.sample header{padding:.6em 1em;border:1px solid transparent;color:#bcc5ce;font-size:1.02em;letter-spacing:.1em}
+.sample .score{display:grid;grid-template-columns:1.34fr 1fr 1fr;gap:4%;margin:1.4em 0 1em;align-items:center}
+.item{padding:1.1em 0;border-radius:6px;border:1px solid transparent;min-width:0;transition:box-shadow .2s}
+.item span{display:block;color:var(--gray);font-size:1.06em}
+.item b{line-height:1.36;display:block;font:500 min(3vw,5vh)/1.4 var(--num);letter-spacing:-.04em}.item.main b{font-size:min(4.25vw,7.5vh);color:var(--accent)}
+.sample footer{color:#bcc5ce;display:flex;justify-content:space-between;gap:1em;padding:.6em 1em;border:1px solid transparent;align-items:center}
+.sample footer i{width:70%;height:2px;background:#ffffff22}.sample footer i:before{content:"";display:block;width:100%;height:100%;background:var(--accent)}
+.busy .item,.busy .sample header,.busy .sample footer{border:1px solid #ffa184;box-shadow:inset 0 0 20px #ff88522e,0 0 11px #ff734220;color:#ffc0a5;background:#ff815309}
+.busy .item{text-align:center}.busy .item b{font-size:min(3.35vw,5.8vh);color:#ff936d;text-shadow:0 0 .45em #ff601dd9}.busy .item span{color:#ffba9d;font-weight:600}.busy .sample header,.busy .sample footer{padding:.6em 1em;border-radius:6px}
+.alt{margin-top:1.5em;gap:1em}.alt .opts{flex-shrink:0}.alt .opts button{border:1px solid var(--line);border-radius:5px;padding:.5em 1em}.alt .opts [aria-pressed=true]{border-color:var(--accent)}
+#idea{color:#c0c9d0}
+@media(max-width:860px){main{width:92vw}nav{gap:1em}.brand span{font-size:.96em}.track{grid-template-columns:26% 1fr 13%;gap:.8%}.track strong,output{font-size:1em}.track small{font-size:.81em}.ctrl{flex-wrap:wrap;gap:1em}.ctrl .opts{flex:1 1 100%;justify-content:space-between}.status{align-items:flex-start;gap:1em}.status time{white-space:nowrap}.alt{display:grid}.sample{padding:1em 3%}.item span{font-size:.9em}.sample header{font-size:.8em}.sample footer{font-size:.8em}.sample footer i{width:52%}.foot{font-size:.85em}header{flex-wrap:wrap;gap:.8em}}
+@media(max-width:550px){main>header{font-size:.94em}main nav{gap:.95em}.brand{gap:.4em}h1{font-size:1.65em}.track{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;height:111px;padding-top:7px}.track small{display:inline;padding-left:.75em;font-size:.87em}.stage{height:77px;order:3;width:100%}.sample .score{grid-template-columns:1fr 1fr;margin:.65em 0}.main{grid-column:1/3}.item,.busy .item{padding:.45em .8em}.item b,.busy .item b{font-size:6vw}.item.main b{font-size:8.8vw}.sample header{gap:.2em}.foot{gap:.6em 1em}.status time{font-size:.88em}.status{font-size:.92em}p{font-size:.95em}.ctrl{margin-top:.7em}}
+@media(min-width:551px){.track{grid-template-rows:minmax(0,1fr)}}
+.stage{position:relative;min-height:0;overflow:hidden}
+canvas{position:absolute;inset:0}
+@media(min-width:861px){.item{min-height:min(11vw,18vh);display:flex;flex-direction:column;justify-content:center}.sample .score{align-items:stretch}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M2 2h11a14 14 0 010 28H2V2Zm6 6v16h5a8 8 0 000-16Z" fill-rule="evenodd"/><path d="M24 2a17 17 0 010 28h8A20 20 0 0032 2Z" fill="#ff926c"/></svg><span>Video Director</span></div>
+<nav><button id="moveTab" aria-pressed="true">运动与模糊</button><button id="layoutTab" aria-pressed="false">视觉克制</button></nav></header>
+<section id="motion">
+<h1>同一段直线，怎么走才自然？</h1>
+<p>三个圆盘同时出发，0.8 秒后一起到达。先比较前两行的速度，再看后两行的边缘。</p>
+<div id="tracks">
+<div class="track"><div><strong>匀速</strong><small>线性进度</small></div><div class="stage"><canvas aria-label="随时间匀速前进"></canvas></div><output></output></div>
+<div class="track"><div><strong>先加速，再减速</strong><small>缓动 · 无模糊</small></div><div class="stage"><canvas aria-label="慢起慢停，不加模糊"></canvas></div><output></output></div>
+<div class="track"><div><strong>同样的缓动</strong><small>沿运动方向模糊</small></div><div class="stage"><canvas aria-label="同样的进度，开启动态模糊"></canvas></div><output></output></div>
+</div>
+<div class="status"><span id="hint"></span><time id="counter"></time></div>
+<div class="ctrl"><button class="pill" id="play">播放</button><input type="range" id="frame" min="0" max="24" step="1" value="6" aria-label="运动帧位置"><div class="opts" id="jump"><button data-f="0">起点</button><button data-f="6">1/4 时间</button><button data-f="12">正中</button><button data-f="24">落定</button></div></div>
+<div class="foot"><label>第三行快门角度 <select id="angle"><option value="0">关闭</option><option>90°</option><option selected>180°</option><option>270°</option><option>360°</option></select></label>
+<label>回看速度 <select id="rate"><option value="1">原速</option><option value="0.5">半速</option><option value="0.25">四分之一速</option></select></label>
+<span>空格 播放或暂停　← → 逐帧　F 全屏</span></div>
+</section>
+<section id="hierarchy" hidden>
+<h1>第一眼，你会先读哪一个数？</h1>
+<p>这是一张虚构的赛道计时画面。重点是最后一圈有多快，试着在两种处理间切换。</p>
+<div class="sample">
+<header><span>最后一圈</span><span>西侧赛道　/　计时练习</span></header>
+<div class="score">
+<div class="item main"><span>本圈用时</span><b>01:24.68</b></div>
+<div class="item"><span>上一圈</span><b>01:25.00</b></div>
+<div class="item"><span>用时变化</span><b>−0.32 s</b></div>
+</div>
+<footer><span>起点</span><i></i><span>终点</span></footer>
+</div>
+<div class="alt"><div class="opts"><button id="all" aria-pressed="true">处处强调</button><button id="one" aria-pressed="false">只强调本圈</button></div><span id="idea"></span></div>
+<p style="margin-top:1.4em;font-size:.94em">空格 切换　·　如果旁白改成“他快了多少”，你会把哪一项放大？</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),canvases=[...document.querySelectorAll('canvas')],labels=[...document.querySelectorAll('output')]
+const max=24,fps=30,clamp=x=>Math.min(1,Math.max(0,x)),ease=t=>t*t*(3-2*t)
+let f=6,preview=true,active=false,start=0,raf=0,tab=0,busy=true
+const press=(b,v)=>b.setAttribute('aria-pressed',String(v))
+const cache=new Map()
+function sprite(r){
+ if(cache.has(r))return cache.get(r)
+ const can=document.createElement('canvas');can.width=can.height=2*r+4
+ const c=can.getContext('2d');c.translate(r+2,r+2);c.scale(r,r)
+ function circle(radius,fill){c.fillStyle=fill;c.beginPath();c.arc(0,0,radius,0,Math.PI*2);c.fill()}
+ function finish(stops){let g=c.createLinearGradient(-.55,-.9,.49,1);for(const [p,color] of stops)g.addColorStop(p,color);return g}
+ circle(1,finish([[0,'#fffdf3'],[.4,'#e9e8de'],[.76,'#979891'],[1,'#757674']]))
+ circle(.94,finish([[0,'#cfcdc3'],[.63,'#f2f1ea'],[1,'#d0cec5']]))
+ circle(.68,finish([[0,'#f7f5ed'],[1,'#cccac0']]))
+ circle(.345,'#adada5');circle(.312,'#22282e');circle(.194,'#ff936d')
+ c.fillStyle='#41464a';c.fillRect(-.024,-.93,.048,.22)
+ cache.set(r,can);return can
+}
+function track(can,i){
+ const width=can.clientWidth,height=can.clientHeight,scale=Math.max(1,Math.min(2,window.devicePixelRatio||1))
+ const w=Math.round(width*scale),h=Math.round(height*scale)
+ if(!w||!h)return
+ if(can.width!==w||can.height!==h){can.width=w;can.height=h}
+ const c=can.getContext('2d');c.clearRect(0,0,w,h)
+ const y=Math.round(h*.5),r=Math.round(Math.min(h*.268,w*.052)),margin=r+4*scale,L=w-2*margin
+ c.fillStyle='#454c52';c.fillRect(margin,y,L,scale)
+ for(let j=0;j<=40;j++){
+   const h0=j%10===0?r*.49:j%5===0?r*.31:r*.13
+   c.fillStyle=j%10===0?'#899097':'#42484e';c.fillRect(Math.round(margin+L*j/40),y-h0,scale,h0*2)
+ }
+ const pos=t=>margin+L*(i?ease(clamp(t)):clamp(t))
+ const center=f/max,exposure=parseInt($('angle').value,10)/360/max
+ const count=i===2&&f>0&&f<max&&exposure?(pos(center+exposure/2)-pos(center-exposure/2)>54?85:51):1
+ const disk=sprite(r),buf=can._buffer||(can._buffer=document.createElement('canvas'))
+ const x0=Math.floor(pos(center-exposure/2))-r-4,x1=Math.ceil(pos(center+exposure/2))+r+4
+ if(buf.width!==x1-x0||buf.height!==2*r+6){buf.width=x1-x0;buf.height=2*r+6}
+ const a=buf.getContext('2d')
+ a.clearRect(0,0,buf.width,buf.height);a.globalCompositeOperation='lighter';a.globalAlpha=1/count
+ for(let k=0;k<count;k++){
+  const offset=((k+.5)/count-.5)*exposure
+  a.drawImage(disk,pos(center+offset)-x0-r-2,1)
+ }
+ c.drawImage(buf,x0,y-r-3)
+ labels[i].textContent=(100*(i?ease(center):center)).toFixed(1)+'%'
+}
+function draw(){
+ $('frame').value=f;canvases.forEach(track)
+ $('counter').textContent=f+' / '+max+'　'+(f/fps).toFixed(2)+' s'
+ $('hint').textContent=f===0?'起点相同。注意哪一个先拉开距离。':f===24?'三行在同一处停稳，边缘恢复清晰。':f===12?(parseInt($('angle').value)?'位置重合。最后一行速度与第二行相同，边缘沿水平方向展开。':'位置重合。模糊已关闭，三行轮廓一致。'):f<12?'同样的时间，缓动的圆盘起步更慢。':'缓动的圆盘已经领先，正逐渐减速到停稳。'
+ for(const b of $('jump').children)press(b,+b.dataset.f===f)
+ $('play').textContent=active?'暂停':f===max?'重播':preview?'从头播放':'播放'
+}
+function halt(){active=false;cancelAnimationFrame(raf)}
+function go(x){halt();preview=false;f=Math.max(0,Math.min(max,x));draw()}
+function tick(now){
+ if(!active)return
+ const next=Math.max(0,Math.floor((now-start)*fps*Number($('rate').value)/1000))
+ if(next!==f){f=Math.min(max,next);if(f===max)halt();draw()}
+ if(active)raf=requestAnimationFrame(tick)
+}
+function play(){
+ if(active){go(f);return}
+ if(f===max||preview)f=0
+ preview=false;active=true;start=performance.now()-f*1000/fps/Number($('rate').value);draw()
+ raf=requestAnimationFrame(tick)
+}
+function layout(v){
+ busy=v;$('hierarchy').classList.toggle('busy',v)
+ press($('all'),v);press($('one'),!v)
+ $('idea').textContent=v?'框、发光和数字都在抢注意力。保留全部文字，试着只给一个数强调色。':'本圈用时先被看见，另外两项仍然可以比较。克制的是强调的次数。'
+}
+function show(v){
+ halt();tab=v;$('motion').hidden=!!v;$('hierarchy').hidden=!v;press($('moveTab'),!v);press($('layoutTab'),v)
+ if(v)layout(busy);else draw()
+}
+$('play').onclick=play
+for(const b of $('jump').children)b.onclick=()=>go(+b.dataset.f)
+$('frame').oninput=e=>go(+e.target.value)
+$('angle').onchange=draw
+$('rate').onchange=()=>go(f)
+$('moveTab').onclick=()=>show(0);$('layoutTab').onclick=()=>show(1)
+$('one').onclick=()=>layout(false);$('all').onclick=()=>layout(true)
+window.addEventListener('resize',()=>{if(!tab)draw()})
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return
+ if(e.key===' '){e.preventDefault();tab?layout(!busy):play()}
+ if(!tab&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(f+(e.key==='ArrowLeft'?-1:1))}
+ if(e.key.toLowerCase()==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
+})
+show(location.hash==='#hierarchy'?1:0)
+</script>
+</html>
