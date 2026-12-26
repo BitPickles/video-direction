@@ -1,4 +1,4 @@
 interface:
   display_name: "Video Director · 视频导演"
-  short_description: "沿用大D的审美，为同一段内容比较视觉方案，设计动效、转场与声音"
-  default_prompt: "请用 $video-direction 保留我的文案和叙事，拿同一段内容给几种不同的画面处理，说明你推荐哪种、为什么。"
+  short_description: "从观众要看清或感受到的东西出发，设计画面、运动、转场与声音"
+  default_prompt: "请用 $video-direction 看我这段素材，保留原有内容和叙事，比较几种画面或声音处理，告诉我你更推荐哪种、怎么验证。"
