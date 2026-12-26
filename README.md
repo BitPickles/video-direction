@@ -1,26 +1,33 @@
 # Video Director · 视频导演
 
-一个用于分镜设计和审片的中文 Skill。从一段口播、一个镜头或一版粗剪开始，梳理观众先看哪里、动作何时停、声音在哪里接上。
+把大D做视频时的一些审美选择，整理成一个可以直接用的中文 Skill。你决定讲什么、怎么讲。它负责想清楚观众第一眼看哪里，什么该动，什么时候停，声音怎样跟上。
 
-[下载 Skill 压缩包](https://github.com/BitPickles/video-direction/releases/latest/download/video-direction.zip) · [阅读 SKILL.md](./SKILL.md)
+[下载最新版](https://github.com/BitPickles/video-direction/releases/latest/download/video-direction.zip) · [直接读 SKILL.md](./SKILL.md) · [历史版本](https://github.com/BitPickles/video-direction/releases)
 
-## 使用
+## 怎么用
 
 解压后保留整个 `video-direction` 目录，放入所用工具的 Skills 目录。入口是 `video-direction/SKILL.md`。
 
-可以试着这样问。
+**还没定风格时**，给它一段已经确定的口播或分镜。
 
-> 用 $video-direction 看看这段转场。观众能一直跟住同一个对象吗？先给我一处最值得改的地方，说明怎么改、改完看哪里。
+> 用 $video-direction 看这段口播。我想让观众一眼看出两笔钱一样多，到期日却差两年。先聊画面。
 
-## 内容
+它会主动拿同一段内容给出几种可比的处理。比如让两条期限线一起出发、先后停下，或者保留同一张表，在两个日期之间画出差距。原话、顺序和时长保持一致。它会解释更推荐哪一种，由你拍板。
 
-| 文件 | 重点 |
+**已经有样片时**，可以只问一处。
+
+> 用 $video-direction 看方格翻成柱状图的这几秒。我总觉得转完又晃了一下，问题在哪儿？
+
+它会沿着同一格追到柱脚，检查转动、拉远和读数分别在什么时候结束。方向已经确定，就只处理你指定的地方。涉及制作时，能直接交付的内容取决于当前工具和素材。
+
+## 里面有什么
+
+| 文件 | 可以拿来做什么 |
 | --- | --- |
-| [SKILL.md](./SKILL.md) | 视觉主次、字号比例、细描边、圆角、发光、数字滚动、缓动与动态模糊 |
-| [构图与材质](./references/design.md) | 视线落点、留白、色彩、层次 |
-| [运动与模糊](./references/motion.md) | 路径、速度、运动方向与拖影 |
-| [剪辑、声音与协作](./references/editing.md) | 镜头衔接、配乐与音效、分工和审片 |
+| [SKILL.md](./SKILL.md) | 看大D的默认审美和试排参数，包括字体比例、细描边、圆角、发光、数字滚动、缓动与动态模糊 |
+| [构图与风格试样](./references/design.md) | 比较同一段内容的不同构图，选用真人、实拍、图解或局部三维，统一整期风格 |
+| [动效与转场实现](./references/motion.md) | 拆开看路径、速度、惯性、拖影、数字轮、形态变换、遮罩和共享元素 |
+| [剪辑、声音与协作](./references/editing.md) | 跟原声排动作，找音乐的进退点，处理跨镜音效和多 Agent 衔接 |
+| [离线对照演示](./assets/motion-lab.html) | 解压后用浏览器打开，对照同一段运动的速度和模糊，或切换画面的强调方式 |
 
-下载包里还有 [交互演示](./assets/motion-lab.html)。解压后用浏览器打开 `assets/motion-lab.html`，可离线对照「运动与模糊」和「视觉克制」。
-
-文中的尺寸、时长和缓动参数都是试排起点，可以随题材、画幅和观众的阅读节奏调整。
+深色渐变、克制的光、细线和有分量的运动是大D常用的起点。题材、画幅、设备或你的选择变了，具体做法也可以跟着变。
